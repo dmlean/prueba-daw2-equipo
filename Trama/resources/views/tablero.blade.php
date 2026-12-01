@@ -6,7 +6,7 @@
 
     <section id="pantallaProyecto">
 
-        <a href="{{ url('/') }}">← Volver a proyectos</a>
+        <a href="{{ route('/') }}">← Volver a proyectos</a>
 
         <p class="titulo">TABLA DE TAREAS</p>
 

@@ -3,27 +3,32 @@
 namespace App\Http\Controllers;
 
 use App\Models\Proyecto;
+use App\Models\Tiene;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProyectoController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index()
     {
         //
-        // $proyectos = Proyecto::all();
+        $proyectos = Proyecto::all();
 
-        $query = Proyecto::query();
+        // $proyectos = Proyecto::orderBy('nombre', 'asc')->get();
 
-        if($request->has('search')){
-            $query->where('nombre', 'like', '%' . $request->input('search') . '%');
-        }
+        // $query = Proyecto::query();
 
-        $proyectos = $query->orderBy('nombre', 'asc')->get();
+        // if($request->has('search')){
+        //     $query->where('nombre', 'like', '%' . $request->input('search') . '%');
+        // }
 
-        return view('layouts.main', compact('proyectos', 'request'));
+        // $proyectos = $query->orderBy('nombre', 'asc')->get();
+
+        // return view('index', compact('proyectos', 'request'));
+        return view('index', compact('proyectos'));
     }
 
     /**
@@ -49,9 +54,17 @@ class ProyectoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Proyecto $proyecto)
+    public function show(Proyecto $proyectos)
     {
         //
+        $tiene = new Tiene();
+        $usuario = Auth::user();
+
+        if ($tiene->id_proyecto === $proyectos->id && $tiene->id_usuario === $usuario->id) {
+            return view('index', compact('proyectos'));
+        } else {
+            return redirect()->route('proyecto.index');
+        }
     }
 
     /**

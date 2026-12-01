@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProyectoController;
+use App\Http\Controllers\TieneController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,5 +26,8 @@ Route::get('/perfil', function() {
     return view('perfil');
 })->name('perfil');
 
+Route::get('/', [ProyectoController::class, 'index'])->name('/');
+
 Route::resource('usuario', UsuarioController::class);
 Route::resource('proyecto', ProyectoController::class);
+Route::resource('tiene', TieneController::class);
