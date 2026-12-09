@@ -19,7 +19,13 @@
                  alt="Trama" width="164" height="47">
         </div>
 
-        <a href="{{ route('perfil') }}" class="inic"> {{ Auth::user()->nombre }} </a> <!-- Colocar el nombre del usuario en vez de iniciar sesion -->
+        <a href="{{ route('perfil') }}" class="inic"> 
+            @if (Auth::user()) 
+                {{ Auth::user()->nombre }}
+            @else
+                Usuario
+            @endif
+        </a>
             
     </header>
 

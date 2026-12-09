@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Usuario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UsuarioController extends Controller
 {
@@ -13,7 +14,7 @@ class UsuarioController extends Controller
     public function index()
     {
         //
-        return view('layouts.main');
+        return view('index');
     }
 
     /**
@@ -38,7 +39,8 @@ class UsuarioController extends Controller
         $usuario->contrasenya = bcrypt($request->input('password'));
 
         $usuario->save();
-        return redirect()->route('login');
+        Auth::login($usuario);
+        return redirect()->route('/');
     }
 
     /**
