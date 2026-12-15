@@ -19,7 +19,7 @@ class Usuario extends Authenticatable
 
     public function tareaCreador() : HasMany
     {
-        return $this->hasMany(Tarea::class, 'id_usuario_creador');
+        return $this->hasMany(Tarea::class, 'id_usuario_creado');
     }
 
     public function tareaAsignado() : HasMany

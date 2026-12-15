@@ -1,214 +1,62 @@
+const tarjetas = document.querySelectorAll(".tarjetaTarea");
+const columnas = document.querySelectorAll(".columna");
 
-// Recuperar proyectos guardados
+// Arrastrar tarea
 
-let proyectos = JSON.parse(localStorage.getItem("proyectosTrama"));
-const boton = document.getElementById('crearProyecto');
-let tareas = JSON.parse(localStorage.getItem("tareasTrama")) || [];
+tarjetas.forEach(function(tarjeta) {
 
-// Crear proyectos iniciales
+    tarjeta.addEventListener("dragstart", function(evento) {
 
-if (proyectos === null) {
+        evento.dataTransfer.setData("text/plain", tarjeta.id);
 
-    proyectos = [
-        {
-            id: 1,
-            nombre: "Portal del Taller",
-        },
-        {
-            id: 2,
-            nombre: "Guía del Barrio",
-        }
-    ];
-
-    guardarProyectos();
-}
-
-
-// Guardar proyectos
-
-function guardarProyectos() {
-
-    localStorage.setItem(
-        "proyectosTrama",
-        JSON.stringify(proyectos)
-    );
-
-}
-
-
-// Mostrar proyectos
-
-
-function mostrarProyectos() {
-
-    const lista = document.getElementById("listaProyectos");
-
-    lista.innerHTML = "";
-
-    for (let i = 0; i < proyectos.length; i++) {
-
-        const proyecto = proyectos[i];
-
-        const tarjeta = document.createElement("div");
-        tarjeta.className = "tarjeta";
-
-        const titulo = document.createElement("h3");
-        titulo.textContent = proyecto.nombre;
-
-        const separador = document.createElement("hr");
-
-        // Crear contenedor de acciones
-        const acciones = document.createElement("div");
-        acciones.className = "acciones";
-
-        const abrir = document.createElement("button");
-        abrir.className = "abrir";
-        abrir.textContent = "Abrir proyecto";
-
-        abrir.onclick = function() {
-            abrirProyecto(proyecto.id);
-        };
-
-        const borrar = document.createElement("p");
-        borrar.className = "borrar";
-        borrar.textContent = "Eliminar proyecto";
-
-        borrar.onclick = function() {
-            eliminarProyecto(proyecto.id);
-        };
-
-        // Añadir botones al contenedor
-        acciones.appendChild(abrir);
-        acciones.appendChild(borrar);
-
-        // Añadir elementos a la tarjeta
-        tarjeta.appendChild(titulo);
-        tarjeta.appendChild(separador);
-        tarjeta.appendChild(acciones);
-
-        lista.appendChild(tarjeta);
-
-    }
-
-}
-
-
-
-// Crear proyecto
-
-function crearProyecto() {
-
-    const nombre = prompt("Escribe el nombre del nuevo proyecto:");
-
-    if (nombre !== "") {
-
-        const nuevoProyecto = {
-
-            id: Date.now(),
-            nombre: nombre,
-
-        };
-
-        proyectos.push(nuevoProyecto);
-
-        guardarProyectos();
-
-        mostrarProyectos();
-
-    }
-
-}
-
-function abrirProyecto(id) {
-
-    const proyecto = proyectos.find(function(p) {
-        return p.id === id;
     });
 
-    if (!proyecto) return;
+});
 
-    document.getElementById("pantallaInicio")
-        .classList.add("oculto");
+// Soltar tarea
 
-    document.getElementById("pantallaProyecto")
-        .classList.remove("oculto");
+columnas.forEach(function(columna) {
 
-    document.getElementById("nombreProyecto")
-        .textContent = proyecto.nombre;
+    columna.addEventListener("dragover", function(evento) {
+        evento.preventDefault();
+    });
 
-    document.getElementById("descripcionProyecto")
-        .textContent = "Bienvenido al proyecto " + proyecto.nombre;
+    columna.addEventListener("drop", async function(evento) {
 
-}
+        evento.preventDefault();
 
+        const id = evento.dataTransfer.getData("text/plain");
+        const tarjeta = document.getElementById(id);
+        const destino = columna.querySelector("div");
 
-// Eliminar proyecto
+        let estado;
 
-function eliminarProyecto(id) {
+        if (destino.id === "porHacer") {
+            estado = 1;
+        } else if (destino.id === "enProgreso") {
+            estado = 2;
+        } else {
+            estado = 3;
+        }
 
-    const confirmar = confirm(
-        "¿Seguro que quieres eliminar este proyecto?"
-    );
-
-    if (confirmar) {
-
-        proyectos = proyectos.filter(function(p) {
-            return p.id !== id;
+        const respuesta = await fetch("/tarea/" + id, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json",
+                "X-CSRF-TOKEN": document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({
+                id_estado: estado
+            })
         });
 
-        guardarProyectos();
+        if (respuesta.ok) {
+            destino.appendChild(tarjeta);
+        } else {
+            alert("No se pudo mover la tarea");
+        }
 
-        mostrarProyectos();
+    });
 
-    }
-
-}
-
-
-// Cargar proyectos al iniciar
-
-mostrarProyectos();
-
-function abrirProyecto(id) {
-    window.location.href = "/tablero?id=" + id;
-}
-
-// Mostrar los proyectos en la pantalla principal
-
-if (document.getElementById("listaProyectos")) {
-    mostrarProyectos();
-}
-
-// Mostrar el nombre del proyecto seleccionado
-
-if (document.getElementById("nombreProyecto")) {
-
-    const parametros = new URLSearchParams(window.location.search);
-
-    const id = Number(parametros.get("id"));
-
-    const proyecto = proyectos.find(p => p.id === id);
-
-    if (proyecto) {
-        document.getElementById("nombreProyecto").textContent = proyecto.nombre;
-    }
-}
-
-function crearTarea() {
-
-    let nombre = prompt("Escribe el nombre de la tarea: ");
-
-    if (nombre !== "") {
-
-        const tarea = document.createElement("div");
-
-        tarea.className = "tarjetaTarea";
-        tarea.textContent = nombre;
-
-        document.getElementById("porHacer").appendChild(tarea);
-    }
-}
-
-function guardarTarea() {
-
-}
+});

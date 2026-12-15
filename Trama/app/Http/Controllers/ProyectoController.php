@@ -3,7 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Proyecto;
+use App\Models\Tarea;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProyectoController extends Controller
 {
@@ -23,7 +26,7 @@ class ProyectoController extends Controller
 
         $proyectos = $query->orderBy('nombre', 'asc')->get();
 
-        return view('layouts.main', compact('proyectos', 'request'));
+        return view('layouts.index', compact('proyectos', 'request'));
     }
 
     /**
@@ -51,7 +54,14 @@ class ProyectoController extends Controller
      */
     public function show(Proyecto $proyecto)
     {
-        //
+
+    $tareas = Tarea::where('id_proyecto', $proyecto->id)
+        ->where('id_usuario_asignado', Auth::id())
+        ->get();
+
+    $usuarios = Usuario::all();
+
+    return view('layouts.tablero', compact('proyecto', 'tareas', 'usuarios'))->render();
     }
 
     /**

@@ -82,18 +82,19 @@ button {
     padding-left: 18px;
     background-color: #17343B;
     color: white;
-    box-decoration-break: none;
     border: none;
     cursor:pointer;
 }
 
-h3 {
-    margin-left: 18px;
+.tarjeta h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
+
 .tarjeta {
     display: inline-block;
     border-radius: 19px;
-    box-decoration-break: 3px;
     font-size: 14px;
     border: 1px solid;
     padding: 23px;
@@ -104,8 +105,9 @@ h3 {
 
 .clases {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
     gap: 20px;
+    padding-top: 17px;
 }
 
 .listaProyectos {
@@ -124,3 +126,67 @@ h3 {
     background-color: white;
     text-align: center;
 }
+
+.tablero {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.columna {
+    flex: 1;
+    background-color: #e5e7eb;
+    border-radius: 10px;
+    padding: 15px;
+    min-height: 350px;
+}
+
+.columna h3 {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.tarjetaTarea {
+    background-color: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    cursor: grab;
+}
+
+#pantallaProyecto {
+    padding: 20px;
+}
+
+.tarjetaTarea:active {
+    cursor: grabbing;
+}
+
+main {
+    padding: 20px;
+}
+
+main form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+main input {
+    padding: 12px;
+    border: 1px solid #17343B;
+    border-radius: 8px;
+}
+
+#pantallaProyecto input {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+#pantallaProyecto select {
+    border-radius: 8px;
+    padding: 10px;
+}
+
