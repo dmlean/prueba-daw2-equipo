@@ -29,6 +29,13 @@ class TareaController extends Controller
     public function store(Request $request)
     {
         //
+
+        $tarea = new Tarea();
+        $tarea->nombre = $request->input('nombre');
+        $tarea->descripcion = $request->input('descripcion');
+        $tarea->id_proyecto = $request->input('id_proyecto');
+        $tarea->save();
+        return redirect()->route('proyecto.index');
     }
 
     /**

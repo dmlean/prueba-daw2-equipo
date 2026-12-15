@@ -12,7 +12,8 @@
 
         <p>Elige un proyecto y sigue con tu trabajo.</p>
 
-        <button id="crearProyecto" onclick="crearProyecto()">
+        {{-- <button id="crearProyecto" onclick="crearProyecto()"> --}}
+        <button id="crearProyecto">
             + Crear un Proyecto
         </button>
 

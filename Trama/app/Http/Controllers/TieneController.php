@@ -13,6 +13,8 @@ class TieneController extends Controller
     public function index()
     {
         //
+        $tiene = Tiene::all();
+        return view('index', compact('tiene'));
     }
 
     /**

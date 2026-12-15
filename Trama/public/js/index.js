@@ -91,6 +91,16 @@ function mostrarProyectos() {
 
 }
 
+function mostrarModalCrear() {
+    const boton = document.getElementById('crearProyecto');
+
+    boton.addEventListener('click', function() {
+        const modalCrear = document.getElementById('modalCrear');
+
+        modalCrear.style.display = 'flex';
+    });
+    
+}
 
 
 // Crear proyecto
@@ -99,7 +109,7 @@ function crearProyecto() {
 
     const nombre = prompt("Escribe el nombre del nuevo proyecto:");
 
-    if (nombre !== "") {
+    if (nombre.trim() !== "") {
 
         const nuevoProyecto = {
 
@@ -115,6 +125,11 @@ function crearProyecto() {
         mostrarProyectos();
 
     }
+
+    // if (nombre.trim() !== "") {
+        
+    // }
+
 }
 
 function abrirProyecto(id) {

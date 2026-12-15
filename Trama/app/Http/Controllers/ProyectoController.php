@@ -12,7 +12,7 @@ class ProyectoController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request)
+    public function index()
     {
         //
         $proyectos = Proyecto::all();
@@ -60,9 +60,17 @@ class ProyectoController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Proyecto $proyecto)
+    public function show(Proyecto $proyectos)
     {
         //
+        $tiene = new Tiene();
+        $usuario = Auth::user();
+
+        if ($tiene->id_proyecto === $proyectos->id && $tiene->id_usuario === $usuario->id) {
+            return view('index', compact('proyectos'));
+        } else {
+            return redirect()->route('proyecto.index');
+        }
     }
 
     /**
