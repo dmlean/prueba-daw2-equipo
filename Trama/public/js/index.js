@@ -1,4 +1,3 @@
-
 // Recuperar proyectos guardados
 
 let proyectos = JSON.parse(localStorage.getItem("proyectosTrama"));
@@ -116,7 +115,6 @@ function crearProyecto() {
         mostrarProyectos();
 
     }
-
 }
 
 function abrirProyecto(id) {

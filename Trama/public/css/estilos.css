@@ -101,6 +101,25 @@ h3 {
     
 }
 
+#tableroProyectos {
+    margin-top: 2.5rem;
+    display: flex;
+}
+
+#modalCrear {
+    display: none;
+}
+
+#cerrarModal {
+    cursor: pointer;
+}
+
+#encabezadoModal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 300px;
+}
 
 .clases {
     display: grid;

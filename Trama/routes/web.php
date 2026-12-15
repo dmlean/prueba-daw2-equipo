@@ -7,10 +7,11 @@ use Illuminate\Support\Facades\Route;
 
 //Meter un middleware que te rediriga al login
 Route::middleware(['auth'])->group(function() {
-    Route::get('/', function () {
-        // return view('welcome');
-        return view('index');
-    })->name('/');
+    // Route::get('/', function () {
+    //     // return view('welcome');
+    //     return view('index');
+    // })->name('/');
+    Route::get('/', [ProyectoController::class, 'index'])->name('/');
 });
 
 Route::get('/tablero', function () {

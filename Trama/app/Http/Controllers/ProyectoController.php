@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Proyecto;
+use App\Models\Tiene;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ProyectoController extends Controller
 {
@@ -13,17 +15,19 @@ class ProyectoController extends Controller
     public function index(Request $request)
     {
         //
-        // $proyectos = Proyecto::all();
+        $proyectos = Proyecto::all();
+        $tiene = Tiene::all();
 
-        $query = Proyecto::query();
+        // $query = Proyecto::query();
 
-        if($request->has('search')){
-            $query->where('nombre', 'like', '%' . $request->input('search') . '%');
-        }
+        // if($request->has('search')){
+        //     $query->where('nombre', 'like', '%' . $request->input('search') . '%');
+        // }
 
-        $proyectos = $query->orderBy('nombre', 'asc')->get();
+        // $proyectos = $query->orderBy('nombre', 'asc')->get();
 
-        return view('layouts.main', compact('proyectos', 'request'));
+        // return view('layouts.main', compact('proyectos', 'request'));
+        return view('index', compact('proyectos', 'tiene'));
     }
 
     /**
@@ -43,6 +47,13 @@ class ProyectoController extends Controller
         $proyecto->nombre = $request->input('nombre');
 
         $proyecto->save();
+
+        $tiene = new Tiene();
+
+        $tiene->id_usuario = Auth::user()->id;
+        $tiene->id_proyecto = $proyecto->id;
+        $tiene->id_rol = 1;
+
         return redirect()->route('proyecto.index');
     }
 

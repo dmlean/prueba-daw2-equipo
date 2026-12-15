@@ -7,6 +7,7 @@
     <title>@yield('title', 'Trama')</title>
     <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+    <meta name="csrf-token" content="{{ csrf_token() }}">
 </head>
 
 <body>
