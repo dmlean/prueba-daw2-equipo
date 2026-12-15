@@ -16,8 +16,7 @@ class ProyectoController extends Controller
     {
         //
         $proyectos = Proyecto::all();
-
-        // $proyectos = Proyecto::orderBy('nombre', 'asc')->get();
+        $tiene = Tiene::all();
 
         // $query = Proyecto::query();
 
@@ -27,8 +26,8 @@ class ProyectoController extends Controller
 
         // $proyectos = $query->orderBy('nombre', 'asc')->get();
 
-        // return view('index', compact('proyectos', 'request'));
-        return view('index', compact('proyectos'));
+        // return view('layouts.main', compact('proyectos', 'request'));
+        return view('index', compact('proyectos', 'tiene'));
     }
 
     /**
@@ -48,6 +47,13 @@ class ProyectoController extends Controller
         $proyecto->nombre = $request->input('nombre');
 
         $proyecto->save();
+
+        $tiene = new Tiene();
+
+        $tiene->id_usuario = Auth::user()->id;
+        $tiene->id_proyecto = $proyecto->id;
+        $tiene->id_rol = 1;
+
         return redirect()->route('proyecto.index');
     }
 
