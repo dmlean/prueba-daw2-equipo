@@ -98,7 +98,23 @@ h3 {
     border: 1px solid;
     padding: 23px;
     margin-left: 18px;
-    
+    width: 25rem;
+}
+
+.tarjeta > h2 {
+    font-size: xx-large;
+}
+
+.tarjeta > div {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.textoNegrita {
+    font-weight: bold;
 }
 
 #tableroProyectos {
@@ -122,8 +138,10 @@ h3 {
 }
 
 .clases {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    /* display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); */
     gap: 20px;
 }
 

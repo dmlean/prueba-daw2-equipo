@@ -99,5 +99,7 @@ class ProyectoController extends Controller
     public function destroy(Proyecto $proyecto)
     {
         //
+        $proyecto->delete();
+        return redirect()->route('/');
     }
 }

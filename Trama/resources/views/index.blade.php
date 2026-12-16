@@ -38,8 +38,22 @@
                         @if ($relacionTiene->id_usuario == Auth::user()->id && $proyecto->id == $relacionTiene->id_proyecto)
                             <div class="tarjeta">
                                 <h2>{{ $proyecto->nombre }}</h2>
-                                <button>Abrir</button>
-                                <button>Eliminar</button>
+                                <div>
+                                    <p>
+                                        <span class="textoNegrita">Rol:</span> 
+                                        @if ((int) $relacionTiene->id_rol === 1)
+                                            Administrador
+                                        @else
+                                            Miembro
+                                        @endif
+                                    </p>
+                                    <div id="botonesTarjeta">
+                                        <a href="{{ route('tablero') }}"><button>Abrir</button></a>
+                                        <button class="botonEliminarProyecto"
+                                        data-ruta="{{ route('proyecto.destroy', $proyecto->id) }}">Eliminar</button>
+                                    </div>
+                                </div>
+
                             </div>
                         @endif
                     @endforeach

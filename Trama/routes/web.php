@@ -27,8 +27,6 @@ Route::get('/perfil', function() {
     return view('perfil');
 })->name('perfil');
 
-Route::get('/', [ProyectoController::class, 'index'])->name('/');
-
 Route::resource('usuario', UsuarioController::class);
 Route::resource('proyecto', ProyectoController::class);
 Route::resource('tiene', TieneController::class);
