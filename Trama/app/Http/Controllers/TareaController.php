@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Tarea;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class TareaController extends Controller
 {
@@ -33,9 +34,11 @@ class TareaController extends Controller
         $tarea = new Tarea();
         $tarea->nombre = $request->input('nombre');
         $tarea->descripcion = $request->input('descripcion');
-        $tarea->id_proyecto = $request->input('id_proyecto');
+        $tarea->fecha_inicio = date('d/m/Y');
+        $tarea->id_proyecto;
+        $tarea->id_usuario_credor = Auth::user()->id;
         $tarea->save();
-        return redirect()->route('proyecto.index');
+        // return redirect()->route('proyecto.index');
     }
 
     /**

@@ -227,27 +227,58 @@
 // }
 
 document.addEventListener('DOMContentLoaded', function() {
-    const botones = document.querySelectorAll('.botonEliminarProyecto');
+    const botonCrear = document.getElementById('crearProyecto')
+    const botonesEliminar = document.querySelectorAll('.botonEliminarProyecto');
 
-    botones.forEach(boton => {
+    botonCrear.addEventListener('click', function() {
+        const nombre = prompt("Escribe el nombre del nuevo proyecto:");
+
+        if (nombre.trim() !== "") {
+            llamarStore(botonCrear.dataset.ruta, nombre);
+        }  
+    })
+
+    botonesEliminar.forEach(boton => {
         boton.addEventListener('click', function() {
             let input = confirm("¿Quieres eliminar este proyecto?");
 
             if (input) {
-                const ruta = boton.dataset.ruta;
-                const respuestaDelete = fetch(ruta, {
-                    method: 'DELETE',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
-                    },
-                })
-
-                if(!respuestaDelete.ok) {
-                    throw new Error('Error al eliminar el proyecto');
-                }
+                llamarDestroy(boton.dataset.ruta);
             }
         })
     })
     
+    async function llamarStore(ruta, nombre) {
+        const respuestaStore = await fetch(ruta, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+            body: JSON.stringify({nombre: nombre})
+        })
+
+        if(!respuestaStore.ok) {
+            throw new Error('Error al crear el proyecto');
+        }
+
+        window.location.reload();
+    }
+
+    async function llamarDestroy(ruta) {
+        const respuestaDelete = await fetch(ruta, {
+            method: 'DELETE',
+            headers: {
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+            },
+        });
+
+        if(!respuestaDelete.ok) {
+            throw new Error('Error al eliminar el proyecto');
+        }
+
+        window.location.reload();
+    }
 })
