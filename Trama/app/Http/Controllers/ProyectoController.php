@@ -54,6 +54,8 @@ class ProyectoController extends Controller
         $tiene->id_proyecto = $proyecto->id;
         $tiene->id_rol = 1;
 
+        $tiene->save();
+
         return redirect()->route('proyecto.index');
     }
 
@@ -99,5 +101,8 @@ class ProyectoController extends Controller
     public function destroy(Proyecto $proyecto)
     {
         //
+        Tiene::where('id_proyecto', $proyecto->id)->delete();
+        $proyecto->delete();
+        // return redirect()->route('/');
     }
 }
