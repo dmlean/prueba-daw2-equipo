@@ -33,7 +33,7 @@
                                     @endif
                                 </p>
                                 <div id="botonesTarjeta">
-                                    <a href="{{ route('tablero') }}"><button>Abrir</button></a>
+                                    <a href="{{ route('tablero.index', ['proyecto' => $proyecto]) }}"><button>Abrir</button></a>
                                     <button type="submit" class="botonEliminarProyecto"
                                     data-ruta="{{ route('proyecto.destroy', $proyecto->id) }}">Eliminar</button>
                                 </div>

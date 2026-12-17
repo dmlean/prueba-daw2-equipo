@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProyectoController;
+use App\Http\Controllers\TareaController;
 use App\Http\Controllers\TieneController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
@@ -15,9 +16,11 @@ Route::middleware(['auth'])->group(function() {
     Route::get('/', [ProyectoController::class, 'index'])->name('/');
 });
 
-Route::get('/tablero', function () {
-    return view('tablero');
-})->name('tablero');
+// Route::get('/tablero', function () {
+//     return view('tablero');
+// })->name('tablero');
+
+Route::get('/tablero/{proyecto}', [TareaController::class, 'index'])->name('tablero.index');
 
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login'])->name('login.submit');
@@ -30,3 +33,4 @@ Route::get('/perfil', function() {
 Route::resource('usuario', UsuarioController::class);
 Route::resource('proyecto', ProyectoController::class);
 Route::resource('tiene', TieneController::class);
+Route::resource('tarea', TareaController::class);
