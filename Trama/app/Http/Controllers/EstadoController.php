@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Estado;
+use App\Models\Tarea;
 use Illuminate\Http\Request;
 
 class EstadoController extends Controller
@@ -50,9 +51,12 @@ class EstadoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Estado $estado)
+    public function update(Request $request, Tarea $tarea)
     {
         //
+        if ((int) $tarea->id_estado !== 3) {
+            $tarea->id_estado;
+        }
     }
 
     /**
