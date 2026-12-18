@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Tarea extends Model
 {
     //
-    protected $table = 'tarea';
+    protected $table = 'tareas';
     public $timestamps = false;
 
     public function proyecto() : BelongsTo
