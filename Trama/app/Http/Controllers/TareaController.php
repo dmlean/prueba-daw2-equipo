@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Proyecto;
 use App\Models\Tarea;
+use App\Models\Tiene;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,7 +18,7 @@ class TareaController extends Controller
         //
         $tareas = Tarea::where('id_proyecto', $proyecto->id)->get();
 
-        return view('tablero', compact('tareas'));
+        return view('tablero', compact('tareas', 'proyecto'));
     }
 
     /**
