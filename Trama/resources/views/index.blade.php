@@ -34,8 +34,10 @@
                                 </p>
                                 <div id="botonesTarjeta">
                                     <a href="{{ route('tablero.index', ['proyecto' => $proyecto]) }}"><button>Abrir</button></a>
-                                    <button type="submit" class="botonEliminarProyecto"
+                                    @if ((int) $relacionTiene->id_rol === 1)
+                                        <button type="submit" class="botonEliminarProyecto"
                                     data-ruta="{{ route('proyecto.destroy', $proyecto->id) }}">Eliminar</button>
+                                    @endif
                                 </div>
                             </div>
 

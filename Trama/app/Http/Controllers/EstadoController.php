@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Estado;
+use App\Models\Tarea;
 use Illuminate\Http\Request;
 
 class EstadoController extends Controller
