@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title', 'Trama')</title>
     <link rel="stylesheet" href="{{ asset('css/estilos.css') }}">
+    <link rel="icon" type="image/png" href="{{ asset('imagenes/trama_icon.svg') }}">
     <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
 </head>
 
@@ -18,7 +19,13 @@
                  alt="Trama" width="164" height="47">
         </div>
 
-        <a href="{{ route('perfil') }}" class="inic"> {{ Auth::user()->nombre }} </a> <!-- Colocar el nombre del usuario en vez de iniciar sesion -->
+        <a href="{{ route('perfil') }}" class="inic"> 
+            @if (Auth::user()) 
+                {{ Auth::user()->nombre }}
+            @else
+                Usuario
+            @endif
+        </a>
             
     </header>
 

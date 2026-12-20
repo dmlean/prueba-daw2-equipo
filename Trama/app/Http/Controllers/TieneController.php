@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Proyecto;
 use App\Models\Tiene;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 
 class TieneController extends Controller
@@ -13,6 +15,8 @@ class TieneController extends Controller
     public function index()
     {
         //
+        $tiene = Tiene::all();
+        return view('index', compact('tiene'));
     }
 
     /**
@@ -29,6 +33,18 @@ class TieneController extends Controller
     public function store(Request $request)
     {
         //
+        $tiene = new Tiene();
+        $usuario = Usuario::where('nombre', $request->input('nombre'))->where('email', $request->input('email'))->first();
+
+        $tiene->id_usuario = $usuario->id;
+        $tiene->id_proyecto = $request->input('id_proyecto');
+        $tiene->id_rol = 2;
+
+        $tiene->save();
+
+        $proyecto = Proyecto::where('id', $request->input('id_proyecto'))->first();
+
+        return redirect()->route('tablero.index', $proyecto);
     }
 
     /**

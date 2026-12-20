@@ -99,13 +99,56 @@ button {
     border: 1px solid;
     padding: 23px;
     margin-left: 18px;
-    
+    width: 25rem;
 }
 
+.tarjeta > h2 {
+    font-size: xx-large;
+}
+
+.tarjeta > div {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.textoNegrita {
+    font-weight: bold;
+}
+
+#tableroProyectos {
+    margin-top: 2.5rem;
+    display: flex;
+}
+
+/* #modalCrear {
+    display: none;
+}
+
+#cerrarModal {
+    cursor: pointer;
+}
+
+#encabezadoModal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 300px;
+} */
 
 .clases {
+<<<<<<< HEAD
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+=======
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    /* display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr)); */
+>>>>>>> origin/main
     gap: 20px;
     padding-top: 17px;
 }
@@ -118,7 +161,7 @@ button {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 50vh;
+    height: 85vh;
 }
 
 .panelPerfil {
@@ -188,5 +231,9 @@ main input {
 #pantallaProyecto select {
     border-radius: 8px;
     padding: 10px;
+<<<<<<< HEAD
 }
 
+=======
+}
+>>>>>>> origin/main
