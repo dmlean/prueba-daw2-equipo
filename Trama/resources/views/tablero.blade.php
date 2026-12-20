@@ -44,114 +44,211 @@
 
 @section('content')
 
-<section id="pantallaProyecto">
+    <section id="pantallaProyecto">
 
-    <a href="{{ route('/') }}">← Volver a proyectos</a>
+        <a href="{{ route('/') }}">← Volver a proyectos</a>
 
-    <p class="titulo">TABLA DE TAREAS</p>
+        <p class="titulo">TABLA DE TAREAS</p>
 
-    <h1>{{ $proyecto->nombre }}</h1>
+        <h1>{{ $proyecto->nombre }}</h1>
 
-    @if ($errors->any())
-        <div style="color: red;">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
+        @if ($errors->any())
+            <div style="color: red;">
+                @foreach ($errors->all() as $error)
+                    <p>{{ $error }}</p>
+                @endforeach
+            </div>
+        @endif
+
+        {{-- <div style="display: flex; justify-content: space-between">
+            <form action="{{ route('tarea.store') }}" method="POST">
+                @csrf
+
+                <input type="hidden" name="id_proyecto" value="{{ $proyecto->id }}">
+
+                <input type="text" name="nombre" placeholder="Nombre de la tarea" required>
+
+                <label>Asignar a:</label>
+
+                <select name="id_usuario_asignado" required>
+                    <option value="" disabled selected>Elige un usuario</option>
+                    @foreach ($usuarios as $usuario)
+                        @foreach ($tiene as $tieneUsuarioId)
+                            @if ($tieneUsuarioId->id_usuario == $usuario->id)
+                                <option value="{{ $usuario->id }}">
+                                    {{ $usuario->nombre . ' ' . $usuario->apellido }}
+                                </option>
+                            @endif
+                        @endforeach
+                    @endforeach
+                </select>
+
+                <label>Fecha de inicio:</label>
+                <input type="date" name="fecha_inicio" required>
+
+                <label>Fecha de fin:</label>
+                <input type="date" name="fecha_fin">
+
+                <button type="submit">+ Crear Tarea</button>
+
+            </form>
+
+            
+        </div> --}}
+        <div style="display: flex; justify-content: space-between;">
+            <button id="botonCrearTarea">+ Crear Tarea</button>
+            <button data-modal-target="modalUsuarios" data-modal-toggle="modalUsuarios" type="button">+ Añadir usuarios</button>
         </div>
-    @endif
+        
 
-    <div style="display: flex; justify-content: space-between">
-        <form action="{{ route('tarea.store') }}" method="POST">
-            @csrf
+        <div id="modalTareas"
+            class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs"
+            style="border-radius: 1rem">
 
-            <input type="hidden" name="id_proyecto" value="{{ $proyecto->id }}">
-
-            <input type="text" name="nombre" placeholder="Nombre de la tarea" required>
-
-            <label>Asignar a:</label>
-
-            <select name="id_usuario_asignado" required>
-                <option value="" disabled selected>Elige un usuario</option>
-                @foreach ($usuarios as $usuario)
-                    @foreach ($tiene as $tieneUsuarioId)
-                        @if ($tieneUsuarioId->id_usuario == $usuario->id)
-                            <option value="{{ $usuario->id }}">
-                                {{ $usuario->nombre }}
+            <form method="POST" action="{{ route('tarea.store') }}" class="max-w-sm mx-auto space-y-4">
+                @csrf
+                <div>
+                    <label for="nombre" class="block mb-2.5 text-sm font-medium text-heading">Nombre</label>
+                    <input type="text" name="nombre" id="nombre"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-2.5 py-2 shadow-xs placeholder:text-body"
+                        required />
+                </div>
+                <div>
+                    <label for="descripcion" class="block mb-2.5 text-sm font-medium text-heading">Descripcion</label>
+                    <input type="text" name="descripcion" id="descripcion"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" />
+                </div>
+                <div>
+                    <label>Fecha de inicio:</label>
+                    <input type="date" name="fecha_inicio">
+                </div>
+                <div>
+                    <label>Fecha de fin:</label>
+                    <input type="date" name="fecha_fin">
+                </div>
+                <div>
+                    <label for="tipo">Tipo</label>
+                    <select id="tipo" name="tipo">
+                        <option value="" disabled selected>Elige un tipo</option>
+                        @foreach ($tipos as $tipo)
+                            <option>
+                                {{ $tipo->nombre }}
                             </option>
+                        @endforeach
+                    </select>
+                </div>
+                <input type="hidden" name="id_proyecto" value="{{ $proyecto->id }}">
+                @foreach ($tiene as $tieneUsuarioId)
+                    @if (
+                        (int) $tieneUsuarioId->id_rol == 1 &&
+                            (int) $tieneUsuarioId->id_usuario === Auth::user()->id)
+                        <label for="usuario_asignado">Asignar tarea a:</label>
+                        <select id="usuario_asignado">
+                            <option value="" disabled selected>Elige un usuario</option>
+                            @foreach ($usuarios as $usuario)
+                                @foreach ($tiene as $tieneUsuarios)
+                                    @if ((int) $tieneUsuarioId->id_usuario === $usuario->id && (int) $tieneUsuarioId->id_rol !== 1)
+                                        <option value="{{ $usuario->id }}">
+                                            {{ $usuario->nombre . ' ' . $usuario->apellido }}
+                                        </option>
+                                    @endif
+                                @endforeach
+                            @endforeach
+                        </select>
+                    @endif
+                @endforeach
+                <label for="usuario_asignado">Asignarme la tarea</label>
+                <input type="checkbox" id="usuario_asignado" name="id_usuario" value="{{ Auth::user()->id }}">
+                <div>
+                    <button type="submit">Crear tarea</button>
+                    <button id="botonSalirUsuarios">Salir</button>
+                </div>
+            </form>
+
+        </div>
+
+        <div id="modalUsuarios"
+            class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs"
+            style="border-radius: 1rem">
+
+            <form method="POST" action="{{ route('tiene.store') }}" class="max-w-sm mx-auto space-y-4">
+                @csrf
+                <input type="hidden" name="id_proyecto" value="{{ $proyecto->id }}">
+                <div>
+                    <label for="nombre" class="block mb-2.5 text-sm font-medium text-heading">Nombre</label>
+                    <input type="text" name="nombre" id="nombre"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-2.5 py-2 shadow-xs placeholder:text-body"
+                        required />
+                </div>
+                <div>
+                    <label for="email" class="block mb-2.5 text-sm font-medium text-heading">Email</label>
+                    <input type="email" name="email" id="email"
+                        class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
+                        required />
+                </div>
+                <button type="submit">Añadir usuario al proyecto</button>
+                <button id="botonSalirUsuarios">Salir</button>
+            </form>
+
+        </div>
+
+        <div class="tablero">
+
+            <div class="columna">
+                <h3>Por Hacer</h3>
+
+                <div id="porHacer">
+                    @foreach ($tareas as $tarea)
+                        @if ($tarea->id_estado == 1)
+                            <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
+                                {{ $tarea->nombre }}
+                                <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
+                                    {{ $tarea->descripcion }}
+                                </div>
+                                <p>Inicio: {{ $tarea->fecha_inicio }}</p>
+                                <p>Fin: {{ $tarea->fecha_fin }}</p>
+                            </div>
                         @endif
                     @endforeach
-                @endforeach
-            </select>
+                </div>
+            </div>
 
-            <label>Fecha de inicio:</label>
-            <input type="date" name="fecha_inicio" required>
+            <div class="columna">
+                <h3>En progreso</h3>
 
-            <label>Fecha de fin:</label>
-            <input type="date" name="fecha_fin">
-
-            <button type="submit">+ Crear Tarea</button>
-
-        </form>
-
-        <button>+ Añadir usuarios</button>
-    </div>
-    
-
-    <div class="tablero">
-
-        <div class="columna">
-            <h3>Por Hacer</h3>
-
-            <div id="porHacer">
-                @foreach ($tareas as $tarea)
-                    @if ($tarea->id_estado == 1)
-                        <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
-                            {{ $tarea->nombre }}
-                            <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
-                                {{ $tarea->descripcion }}
+                <div id="enProgreso">
+                    @foreach ($tareas as $tarea)
+                        @if ($tarea->id_estado == 2)
+                            <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
+                                {{ $tarea->nombre }}
+                                <p>Inicio: {{ $tarea->fecha_inicio }}</p>
+                                <p>Fin: {{ $tarea->fecha_fin }}</p>
                             </div>
-                            <p>Inicio: {{ $tarea->fecha_inicio }}</p>
-                            <p>Fin: {{ $tarea->fecha_fin }}</p>
-                        </div>
-                    @endif
-                @endforeach
+                        @endif
+                    @endforeach
+                </div>
             </div>
+
+            <div class="columna">
+                <h3>Hecho</h3>
+
+                <div id="hecho">
+                    @foreach ($tareas as $tarea)
+                        @if ($tarea->id_estado == 3)
+                            <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
+                                {{ $tarea->nombre }}
+                                <p>Inicio: {{ $tarea->fecha_inicio }}</p>
+                                <p>Fin: {{ $tarea->fecha_fin }}</p>
+                            </div>
+                        @endif
+                    @endforeach
+                </div>
+            </div>
+
         </div>
 
-        <div class="columna">
-            <h3>En progreso</h3>
-
-            <div id="enProgreso">
-                @foreach ($tareas as $tarea)
-                    @if ($tarea->id_estado == 2)
-                        <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
-                            {{ $tarea->nombre }}
-                            <p>Inicio: {{ $tarea->fecha_inicio }}</p>
-                            <p>Fin: {{ $tarea->fecha_fin }}</p>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-        </div>
-
-        <div class="columna">
-            <h3>Hecho</h3>
-
-            <div id="hecho">
-                @foreach ($tareas as $tarea)
-                    @if ($tarea->id_estado == 3)
-                        <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
-                            {{ $tarea->nombre }}
-                            <p>Inicio: {{ $tarea->fecha_inicio }}</p>
-                            <p>Fin: {{ $tarea->fecha_fin }}</p>
-                        </div>
-                    @endif
-                @endforeach
-            </div>
-        </div>
-
-    </div>
-
-</section>
+    </section>
+    
+    <script src="{{ asset('js/tablero.js') }}"></script>
 
 @endsection

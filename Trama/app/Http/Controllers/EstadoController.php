@@ -51,12 +51,9 @@ class EstadoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Tarea $tarea)
+    public function update(Request $request, Estado $estado)
     {
         //
-        if ((int) $tarea->id_estado !== 3) {
-            $tarea->id_estado;
-        }
     }
 
     /**
