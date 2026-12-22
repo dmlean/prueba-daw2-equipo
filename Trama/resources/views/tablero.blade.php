@@ -97,9 +97,11 @@
         </div> --}}
         <div style="display: flex; justify-content: space-between;">
             <button id="botonCrearTarea">+ Crear Tarea</button>
-            <button data-modal-target="modalUsuarios" data-modal-toggle="modalUsuarios" type="button">+ Añadir usuarios</button>
+            <div>
+                <button data-modal-target="modalUsuarios" data-modal-toggle="modalUsuarios" type="button">+ Añadir usuarios</button>
+                <button>Ver usuarios</button>
+            </div>
         </div>
-        
 
         <div id="modalTareas"
             class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs"
@@ -147,7 +149,7 @@
                             <option value="" disabled selected>Elige un usuario</option>
                             @foreach ($usuarios as $usuario)
                                 @foreach ($tiene as $tieneUsuarios)
-                                    @if ((int) $tieneUsuarioId->id_usuario === $usuario->id && (int) $tieneUsuarioId->id_rol !== 1)
+                                    @if ((int) $tieneUsuarios->id_usuario === $usuario->id && (int) $tieneUsuarios->id_rol !== 1)
                                         <option value="{{ $usuario->id }}">
                                             {{ $usuario->nombre . ' ' . $usuario->apellido }}
                                         </option>
@@ -161,7 +163,7 @@
                 <input type="checkbox" id="usuario_asignado" name="id_usuario" value="{{ Auth::user()->id }}">
                 <div>
                     <button type="submit">Crear tarea</button>
-                    <button id="botonSalirUsuarios">Salir</button>
+                    <button type="button" id="botonSalirTarea">Salir</button>
                 </div>
             </form>
 
@@ -187,7 +189,7 @@
                         required />
                 </div>
                 <button type="submit">Añadir usuario al proyecto</button>
-                <button id="botonSalirUsuarios">Salir</button>
+                <button type="button" id="botonSalirUsuarios">Salir</button>
             </form>
 
         </div>
@@ -221,6 +223,9 @@
                         @if ($tarea->id_estado == 2)
                             <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
                                 {{ $tarea->nombre }}
+                                <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
+                                    {{ $tarea->descripcion }}
+                                </div>
                                 <p>Inicio: {{ $tarea->fecha_inicio }}</p>
                                 <p>Fin: {{ $tarea->fecha_fin }}</p>
                             </div>
@@ -235,8 +240,11 @@
                 <div id="hecho">
                     @foreach ($tareas as $tarea)
                         @if ($tarea->id_estado == 3)
-                            <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
+                            <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="false">
                                 {{ $tarea->nombre }}
+                                <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
+                                    {{ $tarea->descripcion }}
+                                </div>
                                 <p>Inicio: {{ $tarea->fecha_inicio }}</p>
                                 <p>Fin: {{ $tarea->fecha_fin }}</p>
                             </div>

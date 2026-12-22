@@ -48,7 +48,7 @@ class TareaController extends Controller
         $tarea->fecha_fin = $request->input('fecha_fin');
         $tarea->id_proyecto = $request->input('id_proyecto');
         $tarea->id_usuario_creador = Auth::user()->id;
-        $tarea->id_tipo = 1;
+        $tarea->id_tipo = $request->input('tipo');
         $tarea->id_estado = 1;
         $tarea->save();
 
@@ -79,9 +79,9 @@ class TareaController extends Controller
     public function update(Request $request, Tarea $tarea)
     {
         //
-        if ($tarea->id_usuario_asignado != Auth::id()) {
-            abort(403);
-        }
+        // if ($tarea->id_usuario_asignado != Auth::id()) {
+        //     abort(403);
+        // }
 
         $request->validate([
             'id_estado' => 'required|exists:estados,id',

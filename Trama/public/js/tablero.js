@@ -1,10 +1,32 @@
 const botonTarea = document.getElementById('botonCrearTarea');
+const botonSalirTarea = document.getElementById('botonSalirTarea');
 
 botonTarea.addEventListener('click', function() {
     const modalTarea = document.getElementById('modalTareas');
 
     modalTarea.classList.remove('hidden');
 });
+
+botonSalirTarea.addEventListener('click', function() {
+    const modalTarea = document.getElementById('modalTareas');
+
+    modalTarea.classList.add('hidden');
+})
+
+const botonUsuarios = document.querySelector('button[data-modal-target]');
+const botonSalirUsuarios = document.getElementById('botonSalirUsuarios');
+
+botonUsuarios.addEventListener('click', function() {
+    const modalUsuarios = document.getElementById('modalUsuarios');
+
+    modalUsuarios.classList.remove('hidden');
+})
+
+botonSalirUsuarios.addEventListener('click', function() {
+    const modalUsuarios = document.getElementById('modalUsuarios');
+
+    modalUsuarios.classList.add('hidden');
+})
 
 const tarjetas = document.querySelectorAll(".tarjetaTarea");
 const columnas = document.querySelectorAll(".columna");
@@ -64,8 +86,6 @@ columnas.forEach(function(columna) {
         } else {
             alert("No se pudo mover la tarea");
         }
-
-        window.location.reload();
 
     });
 

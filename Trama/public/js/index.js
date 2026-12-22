@@ -230,21 +230,6 @@ document.addEventListener('DOMContentLoaded', function() {
     const botonCrear = document.getElementById('crearProyecto')
     const botonesEliminar = document.querySelectorAll('.botonEliminarProyecto');
 
-    const botonUsuarios = document.querySelector('button[data-modal-target]');
-    const botonSalirUsuarios = document.getElementById('botonSalirUsuarios');
-
-    botonUsuarios.addEventListener('click', function() {
-        const modalUsuarios = document.getElementById('modalUsuarios');
-
-        modalUsuarios.classList.remove('hidden');
-    })
-
-    botonSalirUsuarios.addEventListener('click', function() {
-        const modalUsuarios = document.getElementById('modalUsuarios');
-
-        modalUsuarios.classList.add('hidden');
-    })
-
     botonCrear.addEventListener('click', function() {
         const nombre = prompt("Escribe el nombre del nuevo proyecto:");
 
