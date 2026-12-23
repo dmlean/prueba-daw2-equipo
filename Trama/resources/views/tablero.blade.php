@@ -44,6 +44,14 @@
 
 @section('content')
 
+    @php
+        use App\Models\Tipo;
+        use App\Models\Usuario;
+
+        $tipos = Tipo::all();
+        $usuarios = Usuario::all();
+    @endphp
+
     <section id="pantallaProyecto">
 
         <a href="{{ route('/') }}">← Volver a proyectos</a>
@@ -96,16 +104,15 @@
             
         </div> --}}
         <div style="display: flex; justify-content: space-between;">
-            <button id="botonCrearTarea">+ Crear Tarea</button>
+            <button id="botonCrearTarea" class="CTA">+ Crear Tarea</button>
             <div>
-                <button data-modal-target="modalUsuarios" data-modal-toggle="modalUsuarios" type="button">+ Añadir usuarios</button>
-                <button>Ver usuarios</button>
+                <button data-modal-target="modalUsuarios" data-modal-toggle="modalUsuarios" type="button" class="CTA">+ Añadir usuarios</button>
+                <button id="botonMiembros" type="button">Ver usuarios</button>
             </div>
         </div>
 
         <div id="modalTareas"
-            class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs"
-            style="border-radius: 1rem">
+            class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs">
 
             <form method="POST" action="{{ route('tarea.store') }}" class="max-w-sm mx-auto space-y-4">
                 @csrf
@@ -162,7 +169,7 @@
                 <label for="usuario_asignado">Asignarme la tarea</label>
                 <input type="checkbox" id="usuario_asignado" name="id_usuario" value="{{ Auth::user()->id }}">
                 <div>
-                    <button type="submit">Crear tarea</button>
+                    <button type="submit" class="CTA">Crear tarea</button>
                     <button type="button" id="botonSalirTarea">Salir</button>
                 </div>
             </form>
@@ -170,8 +177,7 @@
         </div>
 
         <div id="modalUsuarios"
-            class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs"
-            style="border-radius: 1rem">
+            class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs">
 
             <form method="POST" action="{{ route('tiene.store') }}" class="max-w-sm mx-auto space-y-4">
                 @csrf
@@ -188,10 +194,32 @@
                         class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body"
                         required />
                 </div>
-                <button type="submit">Añadir usuario al proyecto</button>
+                <button type="submit" class="CTA">Añadir usuario al proyecto</button>
                 <button type="button" id="botonSalirUsuarios">Salir</button>
             </form>
 
+        </div>
+
+        <div id="modalMiembros"
+            class="hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs">
+            @foreach ($usuarios as $usuario)
+                @foreach ($tiene as $tieneUsuarioId)
+                    @if ($tieneUsuarioId->id_usuario == $usuario->id)
+                        <div>
+                            <h2>{{ $usuario->nombre . ' ' . $usuario->apellido }}</h2>
+                            @if ((int) $tieneUsuarioId->id_rol !== 1)
+                            {{-- <form action="{{ route('tiene.destroy', $tieneUsuarioId) }}" method="POST"> --}}
+                                @csrf
+                                @method('DELETE')
+                                <button class="urgencia" type="submit">Quitar</button>
+                            {{-- </form> --}}
+                                
+                            @endif
+                        </div>
+                    @endif
+                @endforeach
+            @endforeach
+            <button id="botonSalirMiembros" class="CTA">Salir</button>
         </div>
 
         <div class="tablero">

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Proyecto;
+use App\Models\Tarea;
 use App\Models\Tiene;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
@@ -77,5 +78,14 @@ class TieneController extends Controller
     public function destroy(Tiene $tiene)
     {
         //
+
+        $tareas = Tarea::where('id_usuario_asignado', $tiene->id_usuario)->get();
+
+        foreach($tareas as $tarea) {
+            $tarea->id_usuario_asignado = null;
+            $tarea->save();
+        };
+
+        $tiene->delete();
     }
 }

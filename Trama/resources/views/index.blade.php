@@ -13,7 +13,7 @@
         <p>Elige un proyecto y sigue con tu trabajo.</p>
 
         {{-- <button id="crearProyecto" onclick="crearProyecto()"> --}}
-        <button id="crearProyecto" data-ruta="{{ route('proyecto.store') }}">
+        <button id="crearProyecto" data-ruta="{{ route('proyecto.store') }}" class="CTA">
             + Crear un Proyecto
         </button>        
 
@@ -33,7 +33,7 @@
                                     @endif
                                 </p>
                                 <div id="botonesTarjeta">
-                                    <a href="{{ route('tablero.index', ['proyecto' => $proyecto]) }}"><button>Abrir</button></a>
+                                    <a href="{{ route('tablero.index', ['proyecto' => $proyecto]) }}"><button class="CTA">Abrir</button></a>
                                     @if ((int) $relacionTiene->id_rol === 1)
                                         <button type="submit" class="botonEliminarProyecto"
                                     data-ruta="{{ route('proyecto.destroy', $proyecto->id) }}">Eliminar</button>

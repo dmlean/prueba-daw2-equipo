@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Proyecto;
 use App\Models\Tarea;
 use App\Models\Tiene;
-use App\Models\Tipo;
-use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -20,10 +18,8 @@ class TareaController extends Controller
         //
         $tareas = Tarea::where('id_proyecto', $proyecto->id)->get();
         $tiene = Tiene::where('id_proyecto', $proyecto->id)->get();
-        $usuarios = Usuario::all();
-        $tipos = Tipo::all();
 
-        return view('tablero', compact('tareas', 'proyecto', 'usuarios', 'tiene', 'tipos'));
+        return view('tablero', compact('tareas', 'proyecto', 'tiene'));
     }
 
     /**

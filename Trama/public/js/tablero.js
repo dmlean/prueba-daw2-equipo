@@ -28,6 +28,21 @@ botonSalirUsuarios.addEventListener('click', function() {
     modalUsuarios.classList.add('hidden');
 })
 
+const botonMiembros = document.getElementById('botonMiembros');
+const botonSalirMiembros = document.getElementById('botonSalirMiembros');
+
+botonMiembros.addEventListener('click', function() {
+    const modalMiembros = document.getElementById('modalMiembros');
+
+    modalMiembros.classList.remove('hidden');
+})
+
+botonSalirMiembros.addEventListener('click', function() {
+    const modalMiembros = document.getElementById('modalMiembros');
+
+    modalMiembros.classList.add('hidden');
+})
+
 const tarjetas = document.querySelectorAll(".tarjetaTarea");
 const columnas = document.querySelectorAll(".columna");
 
