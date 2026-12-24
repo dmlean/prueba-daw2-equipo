@@ -31,9 +31,8 @@
 
     <hr>
 
-    @section('content')
 
-        @yield('content')
+    @yield('content')
 
     <script src="{{ asset('js/index.js') }}"></script>
 

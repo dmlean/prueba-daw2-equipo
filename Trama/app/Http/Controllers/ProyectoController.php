@@ -3,7 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Proyecto;
+<<<<<<< HEAD
+use App\Models\Tarea;
+use App\Models\Usuario;
+=======
 use App\Models\Tiene;
+>>>>>>> origin/main
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -26,8 +31,12 @@ class ProyectoController extends Controller
 
         // $proyectos = $query->orderBy('nombre', 'asc')->get();
 
+<<<<<<< HEAD
+        return view('layouts.index', compact('proyectos', 'request'));
+=======
         // return view('layouts.main', compact('proyectos', 'request'));
         return view('index', compact('proyectos', 'tiene'));
+>>>>>>> origin/main
     }
 
     /**
@@ -64,6 +73,16 @@ class ProyectoController extends Controller
      */
     public function show(Proyecto $proyectos)
     {
+<<<<<<< HEAD
+
+    $tareas = Tarea::where('id_proyecto', $proyecto->id)
+        ->where('id_usuario_asignado', Auth::id())
+        ->get();
+
+    $usuarios = Usuario::all();
+
+    return view('layouts.tablero', compact('proyecto', 'tareas', 'usuarios'))->render();
+=======
         //
         $tiene = new Tiene();
         $usuario = Auth::user();
@@ -73,6 +92,7 @@ class ProyectoController extends Controller
         } else {
             return redirect()->route('proyecto.index');
         }
+>>>>>>> origin/main
     }
 
     /**
