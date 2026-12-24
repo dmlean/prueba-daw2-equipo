@@ -46,10 +46,17 @@
 
     @php
         use App\Models\Tipo;
+        use App\Models\Roles;
         use App\Models\Usuario;
+        use App\Models\Tiene;
 
         $tipos = Tipo::all();
         $usuarios = Usuario::all();
+        $rolUsuario = Tiene::where('id_usuario', Auth::user()->id)
+        ->where('id_proyecto', $proyecto->id)
+        ->value('id_rol');
+
+        $nombreRolUsuario = Roles::where('id', $rolUsuario)->value('nombre');
     @endphp
 
     <section id="pantallaProyecto">
@@ -106,7 +113,9 @@
         <div style="display: flex; justify-content: space-between;">
             <button id="botonCrearTarea" class="CTA">+ Crear Tarea</button>
             <div>
-                <button data-modal-target="modalUsuarios" data-modal-toggle="modalUsuarios" type="button" class="CTA">+ Añadir usuarios</button>
+                @if ($nombreRolUsuario == 'Administrador')
+                    <button data-modal-target="modalUsuarios" data-modal-toggle="modalUsuarios" type="button" class="CTA">+ Añadir usuarios</button>
+                @endif
                 <button id="botonMiembros" type="button">Ver usuarios</button>
             </div>
         </div>
@@ -147,16 +156,13 @@
                     </select>
                 </div>
                 <input type="hidden" name="id_proyecto" value="{{ $proyecto->id }}">
-                @foreach ($tiene as $tieneUsuarioId)
-                    @if (
-                        (int) $tieneUsuarioId->id_rol == 1 &&
-                            (int) $tieneUsuarioId->id_usuario === Auth::user()->id)
-                        <label for="usuario_asignado">Asignar tarea a:</label>
-                        <select id="usuario_asignado">
+                @if ($nombreRolUsuario == 'Administrador')
+                    <label for="usuario_asignado">Asignar tarea a:</label>
+                        <select id="usuario_asignado" name="usuario_asignado">
                             <option value="" disabled selected>Elige un usuario</option>
                             @foreach ($usuarios as $usuario)
                                 @foreach ($tiene as $tieneUsuarios)
-                                    @if ((int) $tieneUsuarios->id_usuario === $usuario->id && (int) $tieneUsuarios->id_rol !== 1)
+                                    @if ((int) $tieneUsuarios->id_usuario === $usuario->id)
                                         <option value="{{ $usuario->id }}">
                                             {{ $usuario->nombre . ' ' . $usuario->apellido }}
                                         </option>
@@ -164,10 +170,10 @@
                                 @endforeach
                             @endforeach
                         </select>
-                    @endif
-                @endforeach
-                <label for="usuario_asignado">Asignarme la tarea</label>
-                <input type="checkbox" id="usuario_asignado" name="id_usuario" value="{{ Auth::user()->id }}">
+                @else
+                    <label for="usuario_asignado">Asignarme la tarea</label>
+                    <input type="checkbox" id="usuario_asignado" name="usuario_asignado" value="{{ Auth::user()->id }}">
+                @endif
                 <div>
                     <button type="submit" class="CTA">Crear tarea</button>
                     <button type="button" id="botonSalirTarea">Salir</button>
@@ -207,13 +213,12 @@
                     @if ($tieneUsuarioId->id_usuario == $usuario->id)
                         <div>
                             <h2>{{ $usuario->nombre . ' ' . $usuario->apellido }}</h2>
-                            @if ((int) $tieneUsuarioId->id_rol !== 1 && (int) $tieneUsuarioId->id_usuario !== Auth::user()->id)
-                            <form action="{{ route('tablero.destroy', ['id_usuario' => $tieneUsuarioId->id_usuario, 'id_proyecto' => $proyecto->id]) }}" method="POST">
-                                @csrf
-                                @method('DELETE')
-                                <button class="urgencia" type="submit">Quitar</button>
-                            </form>
-                                
+                            @if ($nombreRolUsuario == 'Administrador' && (int) $tieneUsuarioId->id_usuario !== Auth::user()->id)
+                                <form action="{{ route('tablero.destroy', ['id_usuario' => $tieneUsuarioId->id_usuario, 'id_proyecto' => $proyecto->id]) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="urgencia" type="submit">Quitar</button>
+                                </form>
                             @endif
                         </div>
                     @endif
@@ -231,19 +236,22 @@
                     @foreach ($tareas as $tarea)
                         @if ($tarea->id_estado == 1)
                             <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
-                                {{ $tarea->nombre }}
+                                <h1 style="font-size: x-large">{{ $tarea->nombre }}</h1>
                                 <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
                                     {{ $tarea->descripcion }}
                                 </div>
-                                <h3><span class="textoNegrita">Asignado a</span> 
-                                    @foreach ($usuarios as $usuario)
-                                        @if ((int) $usuario->id === (int) $tarea->id_usuario_asignado)
-                                            {{ $usuario->nombre . ' ' . $usuario->apellido }}
-                                        @endif
-                                    @endforeach
-                                </h3>
-                                <p>Inicio: {{ $tarea->fecha_inicio }}</p>
-                                <p>Fin: {{ $tarea->fecha_fin }}</p>
+                                @isset($tarea->id_usuario_asignado)
+                                    <p>Asignado a <span class="textoNegrita">{{ Usuario::find($tarea->id_usuario_asignado)->nombre . ' ' .  Usuario::find($tarea->id_usuario_asignado)->apellido }}</span></p>
+                                @else
+                                    <p class="textoNegrita">No esta asignado a nadie</p>
+                                @endisset
+                                <p><span class="textoNegrita">Tipo: </span>{{ Tipo::find($tarea->id_tipo)->nombre }}</p>
+                                <p><span class="textoNegrita">Inicio: </span>{{ $tarea->fecha_inicio }}</p>
+                                <p><span class="textoNegrita">Fin: </span>{{ $tarea->fecha_fin }}</p>
+                                <div class="opciones">
+                                    <button>Editar</button>
+                                    <button id="eliminarTarea" type="button" data-ruta="{{ route('tarea.destroy', $tarea) }}">Eliminar</button>
+                                </div>
                             </div>
                         @endif
                     @endforeach
@@ -257,19 +265,22 @@
                     @foreach ($tareas as $tarea)
                         @if ($tarea->id_estado == 2)
                             <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="true">
-                                {{ $tarea->nombre }}
+                                <h1 style="font-size: x-large">{{ $tarea->nombre }}</h1>
                                 <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
                                     {{ $tarea->descripcion }}
                                 </div>
-                                <h3><span class="textoNegrita">Asignado a</span> 
-                                    @foreach ($usuarios as $usuario)
-                                        @if ((int) $usuario->id === (int) $tarea->id_usuario_asignado)
-                                            {{ $usuario->nombre . ' ' . $usuario->apellido }}
-                                        @endif
-                                    @endforeach
-                                </h3>
-                                <p>Inicio: {{ $tarea->fecha_inicio }}</p>
-                                <p>Fin: {{ $tarea->fecha_fin }}</p>
+                                @isset($tarea->id_usuario_asignado)
+                                    <p>Asignado a <span class="textoNegrita">{{ Usuario::find($tarea->id_usuario_asignado)->nombre . ' ' .  Usuario::find($tarea->id_usuario_asignado)->apellido }}</span></p>
+                                @else
+                                    <p class="textoNegrita">No esta asignado a nadie</p>
+                                @endisset
+                                <p><span class="textoNegrita">Tipo: </span>{{ Tipo::find($tarea->id_tipo)->nombre }}</p>
+                                <p><span class="textoNegrita">Inicio: </span>{{ $tarea->fecha_inicio }}</p>
+                                <p><span class="textoNegrita">Fin: </span>{{ $tarea->fecha_fin }}</p>
+                                <div class="opciones">
+                                    <button>Editar</button>
+                                    <button id="eliminarTarea" type="button" data-ruta="{{ route('tarea.destroy', $tarea) }}">Eliminar</button>
+                                </div>
                             </div>
                         @endif
                     @endforeach
@@ -283,19 +294,18 @@
                     @foreach ($tareas as $tarea)
                         @if ($tarea->id_estado == 3)
                             <div class="tarjetaTarea" id="{{ $tarea->id }}" draggable="false">
-                                {{ $tarea->nombre }}
+                                <h1 style="font-size: x-large">{{ $tarea->nombre }}</h1>
                                 <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
                                     {{ $tarea->descripcion }}
                                 </div>
-                                <h3><span class="textoNegrita">Asignado a</span> 
-                                    @foreach ($usuarios as $usuario)
-                                        @if ((int) $usuario->id === (int) $tarea->id_usuario_asignado)
-                                            {{ $usuario->nombre . ' ' . $usuario->apellido }}
-                                        @endif
-                                    @endforeach
-                                </h3>
-                                <p>Inicio: {{ $tarea->fecha_inicio }}</p>
-                                <p>Fin: {{ $tarea->fecha_fin }}</p>
+                                @isset($tarea->id_usuario_asignado)
+                                    <p>Asignado a <span class="textoNegrita">{{ Usuario::find($tarea->id_usuario_asignado)->nombre . ' ' .  Usuario::find($tarea->id_usuario_asignado)->apellido }}</span></p>
+                                @else
+                                    <p class="textoNegrita">No esta asignado a nadie</p>
+                                @endisset
+                                <p><span class="textoNegrita">Tipo: </span>{{ Tipo::find($tarea->id_tipo)->nombre }}</p>
+                                <p><span class="textoNegrita">Inicio: </span>{{ $tarea->fecha_inicio }}</p>
+                                <p><span class="textoNegrita">Fin: </span>{{ $tarea->fecha_fin }}</p>
                             </div>
                         @endif
                     @endforeach

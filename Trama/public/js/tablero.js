@@ -13,21 +13,6 @@ botonSalirTarea.addEventListener('click', function() {
     modalTarea.classList.add('hidden');
 })
 
-const botonUsuarios = document.querySelector('button[data-modal-target]');
-const botonSalirUsuarios = document.getElementById('botonSalirUsuarios');
-
-botonUsuarios.addEventListener('click', function() {
-    const modalUsuarios = document.getElementById('modalUsuarios');
-
-    modalUsuarios.classList.remove('hidden');
-})
-
-botonSalirUsuarios.addEventListener('click', function() {
-    const modalUsuarios = document.getElementById('modalUsuarios');
-
-    modalUsuarios.classList.add('hidden');
-})
-
 const botonMiembros = document.getElementById('botonMiembros');
 const botonSalirMiembros = document.getElementById('botonSalirMiembros');
 
@@ -41,6 +26,50 @@ botonSalirMiembros.addEventListener('click', function() {
     const modalMiembros = document.getElementById('modalMiembros');
 
     modalMiembros.classList.add('hidden');
+})
+
+const botonEliminarTarea = document.querySelectorAll('#eliminarTarea');
+
+botonEliminarTarea.forEach(boton => {
+    boton.addEventListener('click', function() {
+        let confirmacion = confirm('Seguro que quieres eliminar esta tarea?');
+
+        if(confirmacion) {
+            llamarDestroyTarea(botonEliminarTarea.dataset.ruta);
+        }
+    })
+})
+
+
+async function llamarDestroyTarea(ruta) {
+    const respuesta = await fetch(ruta, {
+        method: 'DELETE',
+        headers: {
+            'Accept': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+        },
+    })
+
+    if(!respuesta.ok) {
+        throw new Error('Error al eliminar la tarea');
+    }
+
+    window.location.reload();
+}
+
+const botonUsuarios = document.querySelector('button[data-modal-target]');
+const botonSalirUsuarios = document.getElementById('botonSalirUsuarios');
+
+botonUsuarios.addEventListener('click', function() {
+    const modalUsuarios = document.getElementById('modalUsuarios');
+
+    modalUsuarios.classList.remove('hidden');
+})
+
+botonSalirUsuarios.addEventListener('click', function() {
+    const modalUsuarios = document.getElementById('modalUsuarios');
+
+    modalUsuarios.classList.add('hidden');
 })
 
 // const checkbox = document.querySelector('input#id_usuario_asignado');

@@ -217,6 +217,12 @@ h3 {
     cursor: grab;
 }
 
+.opciones {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
 #pantallaProyecto {
     padding: 20px;
 }
