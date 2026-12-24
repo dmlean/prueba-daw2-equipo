@@ -34,3 +34,5 @@ Route::resource('usuario', UsuarioController::class);
 Route::resource('proyecto', ProyectoController::class);
 Route::resource('tiene', TieneController::class);
 Route::resource('tarea', TareaController::class);
+
+Route::delete('/tablero/{id_usuario}/{id_proyecto}', [TieneController::class, 'destroy'])->name('tablero.destroy');

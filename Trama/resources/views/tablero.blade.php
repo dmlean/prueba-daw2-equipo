@@ -140,7 +140,7 @@
                     <select id="tipo" name="tipo">
                         <option value="" disabled selected>Elige un tipo</option>
                         @foreach ($tipos as $tipo)
-                            <option>
+                            <option value="{{ $tipo->id }}">
                                 {{ $tipo->nombre }}
                             </option>
                         @endforeach
@@ -207,12 +207,12 @@
                     @if ($tieneUsuarioId->id_usuario == $usuario->id)
                         <div>
                             <h2>{{ $usuario->nombre . ' ' . $usuario->apellido }}</h2>
-                            @if ((int) $tieneUsuarioId->id_rol !== 1)
-                            {{-- <form action="{{ route('tiene.destroy', $tieneUsuarioId) }}" method="POST"> --}}
+                            @if ((int) $tieneUsuarioId->id_rol !== 1 && (int) $tieneUsuarioId->id_usuario !== Auth::user()->id)
+                            <form action="{{ route('tablero.destroy', ['id_usuario' => $tieneUsuarioId->id_usuario, 'id_proyecto' => $proyecto->id]) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
                                 <button class="urgencia" type="submit">Quitar</button>
-                            {{-- </form> --}}
+                            </form>
                                 
                             @endif
                         </div>
@@ -235,6 +235,13 @@
                                 <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
                                     {{ $tarea->descripcion }}
                                 </div>
+                                <h3><span class="textoNegrita">Asignado a</span> 
+                                    @foreach ($usuarios as $usuario)
+                                        @if ((int) $usuario->id === (int) $tarea->id_usuario_asignado)
+                                            {{ $usuario->nombre . ' ' . $usuario->apellido }}
+                                        @endif
+                                    @endforeach
+                                </h3>
                                 <p>Inicio: {{ $tarea->fecha_inicio }}</p>
                                 <p>Fin: {{ $tarea->fecha_fin }}</p>
                             </div>
@@ -254,6 +261,13 @@
                                 <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
                                     {{ $tarea->descripcion }}
                                 </div>
+                                <h3><span class="textoNegrita">Asignado a</span> 
+                                    @foreach ($usuarios as $usuario)
+                                        @if ((int) $usuario->id === (int) $tarea->id_usuario_asignado)
+                                            {{ $usuario->nombre . ' ' . $usuario->apellido }}
+                                        @endif
+                                    @endforeach
+                                </h3>
                                 <p>Inicio: {{ $tarea->fecha_inicio }}</p>
                                 <p>Fin: {{ $tarea->fecha_fin }}</p>
                             </div>
@@ -273,6 +287,13 @@
                                 <div style="border: 1px solid black; border-radius: 8px; padding: 1rem">
                                     {{ $tarea->descripcion }}
                                 </div>
+                                <h3><span class="textoNegrita">Asignado a</span> 
+                                    @foreach ($usuarios as $usuario)
+                                        @if ((int) $usuario->id === (int) $tarea->id_usuario_asignado)
+                                            {{ $usuario->nombre . ' ' . $usuario->apellido }}
+                                        @endif
+                                    @endforeach
+                                </h3>
                                 <p>Inicio: {{ $tarea->fecha_inicio }}</p>
                                 <p>Fin: {{ $tarea->fecha_fin }}</p>
                             </div>

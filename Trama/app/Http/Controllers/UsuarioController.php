@@ -31,16 +31,25 @@ class UsuarioController extends Controller
     public function store(Request $request)
     {
         //
-        $usuario = new Usuario();
+        $comprobarUsuarios = Usuario::where('email', $request->input('email'))->first();
 
-        $usuario->nombre = $request->input('nombre');
-        $usuario->apellido = $request->input('apellido');
-        $usuario->email = $request->input('email');
-        $usuario->contrasenya = bcrypt($request->input('password'));
+        if(!$comprobarUsuarios) {
+            $usuario = new Usuario();
 
-        $usuario->save();
-        Auth::login($usuario);
-        return redirect()->route('/');
+            $usuario->nombre = $request->input('nombre');
+            $usuario->apellido = $request->input('apellido');
+            $usuario->email = $request->input('email');
+            $usuario->contrasenya = bcrypt($request->input('password'));
+
+            $usuario->save();
+            Auth::login($usuario);
+            $response = redirect()->route('/');
+        } else {
+            session()->flash('error', 'Ya existe un usuario con este correo');
+            $response = redirect()->back();
+        }
+
+        return $response;
     }
 
     /**

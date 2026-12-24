@@ -43,6 +43,45 @@ botonSalirMiembros.addEventListener('click', function() {
     modalMiembros.classList.add('hidden');
 })
 
+// const checkbox = document.querySelector('input#id_usuario_asignado');
+// const select = document.querySelector('select #id_usuario_asignado');
+
+// select.addEventListener('change', function() {
+//     checkbox.checked = false;
+// })
+
+// checkbox.addEventListener('change', function(event) {
+//     if(event.target.checked) {
+//         select.selectedIndex = 0;
+//     }
+// })
+
+// const botonQuitarMiembro = document.getElementById('botonQuitarMiembro');
+
+// botonQuitarMiembro.addEventListener('click', function() {
+//     let resultado = confirm('Seguro que quieres quitar a este miembro del proyecto');
+
+//     if(resultado) {
+//         llamarDestroyTiene();
+//     }
+// })
+
+// async function llamarDestroyTiene() {
+//     const respuesta = fetch('/tiene/', {
+//         method: 'DELETE',
+//         headers: {
+//             'Accept': 'application/json',
+//             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+//         },
+//     });
+
+//     if(!respuesta.ok) {
+//         throw new Error('Error al quitar al usuario');
+//     }
+
+//     window.location.reload();
+// }
+
 const tarjetas = document.querySelectorAll(".tarjetaTarea");
 const columnas = document.querySelectorAll(".columna");
 
