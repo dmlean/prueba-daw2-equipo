@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Proyecto;
+use App\Models\Tarea;
 use App\Models\Tiene;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -101,8 +102,9 @@ class ProyectoController extends Controller
     public function destroy(Proyecto $proyecto)
     {
         //
+        Tarea::where('id_proyecto', $proyecto->id)->delete();
         Tiene::where('id_proyecto', $proyecto->id)->delete();
-        $proyecto->delete();
-        // return redirect()->route('/');
+        Proyecto::where('id', $proyecto->id)->delete();
+        // return redirect()->back();
     }
 }

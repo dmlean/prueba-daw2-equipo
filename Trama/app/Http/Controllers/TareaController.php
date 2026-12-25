@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Proyecto;
 use App\Models\Tarea;
 use App\Models\Tiene;
-use App\Models\Tipo;
-use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -20,10 +18,8 @@ class TareaController extends Controller
         //
         $tareas = Tarea::where('id_proyecto', $proyecto->id)->get();
         $tiene = Tiene::where('id_proyecto', $proyecto->id)->get();
-        $usuarios = Usuario::all();
-        $tipos = Tipo::all();
 
-        return view('tablero', compact('tareas', 'proyecto', 'usuarios', 'tiene', 'tipos'));
+        return view('tablero', compact('tareas', 'proyecto', 'tiene'));
     }
 
     /**
@@ -44,11 +40,16 @@ class TareaController extends Controller
         $tarea = new Tarea();
         $tarea->nombre = $request->input('nombre');
         $tarea->descripcion = $request->input('descripcion');
-        $tarea->fecha_inicio = $request->input('fecha_inicio');
+        if ($request->filled('fecha_inicio')) {
+            $tarea->fecha_inicio = $request->input('fecha_inicio');
+        } else {
+            $tarea->fecha_inicio = now()->toDateString();
+        }
         $tarea->fecha_fin = $request->input('fecha_fin');
         $tarea->id_proyecto = $request->input('id_proyecto');
         $tarea->id_usuario_creador = Auth::user()->id;
-        $tarea->id_tipo = 1;
+        $tarea->id_usuario_asignado = $request->input('usuario_asignado');
+        $tarea->id_tipo = $request->input('tipo');
         $tarea->id_estado = 1;
         $tarea->save();
 
@@ -79,9 +80,9 @@ class TareaController extends Controller
     public function update(Request $request, Tarea $tarea)
     {
         //
-        if ($tarea->id_usuario_asignado != Auth::id()) {
-            abort(403);
-        }
+        // if ($tarea->id_usuario_asignado != Auth::id()) {
+        //     abort(403);
+        // }
 
         $request->validate([
             'id_estado' => 'required|exists:estados,id',
@@ -99,5 +100,7 @@ class TareaController extends Controller
     public function destroy(Tarea $tarea)
     {
         //
+
+        Tarea::find($tarea->id)->delete();
     }
 }

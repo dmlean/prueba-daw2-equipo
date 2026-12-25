@@ -16,9 +16,9 @@ document.addEventListener('DOMContentLoaded', function() {
         })
     })
 
-    const botonCrearCuenta = document.querySelector('.botonCrearLogin');
+    // const botonCrearCuenta = document.querySelector('.botonCrearLogin');
 
-    botonCrearCuenta.addEventListener('click', function() {
-        alert('El usuario ha sido creado');
-    })
+    // botonCrearCuenta.addEventListener('click', function() {
+    //     alert('El usuario ha sido creado');
+    // })
 })

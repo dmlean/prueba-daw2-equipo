@@ -14,8 +14,8 @@
                 <h2><span class="textoNegrita">Email:</span> {{ Auth::user()->email }}</h2>
             </div>
             <div class="mb-4">
-                <a href="{{ route('/') }}"><button>Volver</button></a>
-                <a href="{{ route('logout') }}"><button>Cerrar sesión</button></a>
+                <a href="{{ route('/') }}"><button class="CTA">Volver</button></a>
+                <a href="{{ route('logout') }}" ><button class="urgencia">Cerrar sesión</button></a>
             </div>
 
         </div>
