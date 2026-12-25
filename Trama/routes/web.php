@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EstadoController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProyectoController;
 use App\Http\Controllers\TareaController;
@@ -35,4 +36,5 @@ Route::resource('proyecto', ProyectoController::class);
 Route::resource('tiene', TieneController::class);
 Route::resource('tarea', TareaController::class);
 
+Route::put('/estado/{tarea}', [EstadoController::class, 'update'])->name('estado.update');
 Route::delete('/tablero/{id_usuario}/{id_proyecto}', [TieneController::class, 'destroy'])->name('tablero.destroy');
