@@ -84,14 +84,26 @@ class TareaController extends Controller
         //     abort(403);
         // }
 
-        $request->validate([
-            'id_estado' => 'required|exists:estados,id',
-        ]);
+        // $request->validate([
+        //     'id_estado' => 'required|exists:estados,id',
+        // ]);
 
-        $tarea->id_estado = $request->input('id_estado');
+        // $tarea->id_estado = $request->input('id_estado');
+        // $tarea->save();
+
+        // return response()->json(['ok' => true]);
+
+        $tarea = Tarea::find($tarea->id);
+        $tarea->nombre = $request->input('nombre');
+        $tarea->descripcion = $request->input('descripcion');
+        $tarea->fecha_inicio = $request->input('fecha_inicio');
+        $tarea->fecha_fin = $request->input('fecha_fin');
+        $tarea->id_usuario_asignado = $request->input('usuario_asignado');
+        $tarea->id_tipo = $request->input('tipo');
+
         $tarea->save();
 
-        return response()->json(['ok' => true]);
+        return redirect()->route('tablero.index', $tarea->id_proyecto);
     }
 
     /**

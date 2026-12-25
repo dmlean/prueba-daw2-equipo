@@ -37,15 +37,22 @@ class TieneController extends Controller
         $tiene = new Tiene();
         $usuario = Usuario::where('nombre', $request->input('nombre'))->where('email', $request->input('email'))->first();
 
-        $tiene->id_usuario = $usuario->id;
-        $tiene->id_proyecto = $request->input('id_proyecto');
-        $tiene->id_rol = 2;
+        if($usuario) {
+            $tiene->id_usuario = $usuario->id;
+            $tiene->id_proyecto = $request->input('id_proyecto');
+            $tiene->id_rol = 2;
 
-        $tiene->save();
+            $tiene->save();
 
-        $proyecto = Proyecto::where('id', $request->input('id_proyecto'))->first();
+            $proyecto = Proyecto::where('id', $request->input('id_proyecto'))->first();
 
-        return redirect()->route('tablero.index', $proyecto);
+            $response = redirect()->route('tablero.index', $proyecto);
+        } else {
+            session()->flash('error', 'No existe el usuario que buscas');
+            $response = redirect()->back()->withInput();
+        }
+
+        return $response;
     }
 
     /**

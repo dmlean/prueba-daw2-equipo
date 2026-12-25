@@ -51,9 +51,21 @@ class EstadoController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Estado $estado)
+    public function update(Request $request, Tarea $tarea)
     {
         //
+        // if ($tarea->id_usuario_asignado != Auth::id()) {
+        //     abort(403);
+        // }
+
+        $request->validate([
+            'id_estado' => 'required|exists:estados,id',
+        ]);
+
+        $tarea->id_estado = $request->input('id_estado');
+        $tarea->save();
+
+        return response()->json(['ok' => true]);
     }
 
     /**

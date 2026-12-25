@@ -98,45 +98,6 @@ botonSalirUsuarios.addEventListener('click', function() {
     modalUsuarios.classList.add('hidden');
 })
 
-// const checkbox = document.querySelector('input#id_usuario_asignado');
-// const select = document.querySelector('select #id_usuario_asignado');
-
-// select.addEventListener('change', function() {
-//     checkbox.checked = false;
-// })
-
-// checkbox.addEventListener('change', function(event) {
-//     if(event.target.checked) {
-//         select.selectedIndex = 0;
-//     }
-// })
-
-// const botonQuitarMiembro = document.getElementById('botonQuitarMiembro');
-
-// botonQuitarMiembro.addEventListener('click', function() {
-//     let resultado = confirm('Seguro que quieres quitar a este miembro del proyecto');
-
-//     if(resultado) {
-//         llamarDestroyTiene();
-//     }
-// })
-
-// async function llamarDestroyTiene() {
-//     const respuesta = fetch('/tiene/', {
-//         method: 'DELETE',
-//         headers: {
-//             'Accept': 'application/json',
-//             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
-//         },
-//     });
-
-//     if(!respuesta.ok) {
-//         throw new Error('Error al quitar al usuario');
-//     }
-
-//     window.location.reload();
-// }
-
 const tarjetas = document.querySelectorAll(".tarjetaTarea");
 const columnas = document.querySelectorAll(".columna");
 
@@ -178,7 +139,7 @@ columnas.forEach(function(columna) {
             estado = 3;
         }
 
-        const respuesta = await fetch("/tarea/" + id, {
+        const respuesta = await fetch("/estado/" + id, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",
@@ -192,6 +153,7 @@ columnas.forEach(function(columna) {
 
         if (respuesta.ok) {
             destino.appendChild(tarjeta);
+            window.location.reload();
         } else {
             alert("No se pudo mover la tarea");
         }

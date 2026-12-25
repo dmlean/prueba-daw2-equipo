@@ -75,6 +75,8 @@
             </div>
         @endif
 
+        @include('auth.errors')
+
         {{-- <div style="display: flex; justify-content: space-between">
             <form action="{{ route('tarea.store') }}" method="POST">
                 @csrf
@@ -234,19 +236,26 @@
             <div id="{{ $tarea->id }}"
                 class="modalEditarTarea hidden w-full max-w-sm bg-neutral-primary-soft justify-center items-center p-6 border border-default rounded-base shadow-xs">
 
-                <form method="POST" action="{{ route('tarea.store') }}" class="max-w-sm mx-auto space-y-4">
+                <form method="POST" action="{{ route('tarea.update', $tarea) }}" class="max-w-sm mx-auto space-y-4">
                     @csrf
+                    @method('PUT')
                     <div>
                         <label for="nombre" class="block mb-2.5 text-sm font-medium text-heading">Nombre</label>
                         <input type="text" name="nombre" id="nombre"
                             class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-2.5 py-2 shadow-xs placeholder:text-body"
-                            required value="{{ $tarea->nombre }}"/>
+                            required value="{{ $tarea->nombre }}"
+                            @if ($nombreRolUsuario == 'Miembro' && (int) $tarea->id_usuario_asignado !== Auth::user()->id)
+                                disabled
+                            @endif>
                     </div>
                     <div>
                         <label for="descripcion" class="block mb-2.5 text-sm font-medium text-heading">Descripcion</label>
                         <input type="text" name="descripcion" id="descripcion"
                             class="bg-neutral-secondary-medium border border-default-medium text-heading text-sm rounded-base focus:ring-4 focus:ring-brand-medium block w-full px-3 py-2.5 shadow-xs placeholder:text-body" 
-                            value="{{ $tarea->descripcion }}"/>
+                            value="{{ $tarea->descripcion }}"
+                            @if ($nombreRolUsuario == 'Miembro' && (int) $tarea->id_usuario_asignado !== Auth::user()->id)
+                                disabled
+                            @endif/>
                     </div>
                     <div>
                         <label>Fecha de inicio:</label>
@@ -258,7 +267,10 @@
                     </div>
                     <div>
                         <label for="tipo">Tipo</label>
-                        <select id="tipo" name="tipo">
+                        <select id="tipo" name="tipo"
+                            @if ($nombreRolUsuario == 'Miembro' && (int) $tarea->id_usuario_asignado !== Auth::user()->id)
+                                disabled
+                            @endif>
                             <option value="" disabled>Elige un tipo</option>
                             @foreach ($tipos as $tipo)
                                 <option value="{{ $tipo->id }}"
@@ -337,7 +349,7 @@
                                 <p><span class="textoNegrita">Inicio: </span>{{ $tarea->fecha_inicio }}</p>
                                 <p><span class="textoNegrita">Fin: </span>{{ $tarea->fecha_fin }}</p>
                                 @if ($nombreRolUsuario == 'Administrador' || 
-                                    (int) $tarea->id_usuario_creador === Auth::user()->id)
+                                    (int) $tarea->id_usuario_creador === Auth::user()->id || !$tarea->id_usuario_asignado)
                                     <div class="opciones">
                                         <button class="editarTarea" data-tarea="{{ $tarea->id }}" type="button">Editar</button>
                                         <button class="eliminarTarea" type="submit"
