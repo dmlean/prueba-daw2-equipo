@@ -134,7 +134,7 @@ h3 {
     display: flex;
 }
 
-#modalUsuarios, #modalTareas, #modalMiembros {
+#modalUsuarios, #modalTareas, #modalMiembros, .modalEditarTarea {
     position: fixed;
     background-color: white;
     top: 50%;

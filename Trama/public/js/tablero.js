@@ -13,6 +13,45 @@ botonSalirTarea.addEventListener('click', function() {
     modalTarea.classList.add('hidden');
 })
 
+const botonEliminarTarea = document.querySelectorAll('.eliminarTarea');
+const botonEditarTarea = document.querySelectorAll('.editarTarea');
+const botonSalirEditar = document.querySelectorAll('.botonSalirEditar');
+
+botonEditarTarea.forEach(boton => {
+    boton.addEventListener('click', function() {
+        const modalesEditar = document.querySelectorAll('.modalEditarTarea');
+
+        modalesEditar.forEach(modal => {
+            if(boton.dataset.tarea == modal.id) {
+                modal.classList.remove('hidden');
+            }
+        })
+    })
+})
+
+botonSalirEditar.forEach(boton => {
+    boton.addEventListener('click', function() {
+        const modalEditar = document.querySelectorAll('.modalEditarTarea');
+
+        modalEditar.forEach(modal => {
+            if(!modal.classList.contains('hidden')) {
+                modal.classList.add('hidden');
+            }
+        })
+    })
+})
+
+botonEliminarTarea.forEach(boton => {
+    boton.addEventListener('click', function() {
+        let confirmacion = confirm('Seguro que quieres eliminar esta tarea?');
+
+        if(confirmacion) {
+            llamarDestroyTarea(boton.dataset.ruta);
+        }
+    })
+})
+
+
 const botonMiembros = document.getElementById('botonMiembros');
 const botonSalirMiembros = document.getElementById('botonSalirMiembros');
 
@@ -27,19 +66,6 @@ botonSalirMiembros.addEventListener('click', function() {
 
     modalMiembros.classList.add('hidden');
 })
-
-const botonEliminarTarea = document.querySelectorAll('#eliminarTarea');
-
-botonEliminarTarea.forEach(boton => {
-    boton.addEventListener('click', function() {
-        let confirmacion = confirm('Seguro que quieres eliminar esta tarea?');
-
-        if(confirmacion) {
-            llamarDestroyTarea(botonEliminarTarea.dataset.ruta);
-        }
-    })
-})
-
 
 async function llamarDestroyTarea(ruta) {
     const respuesta = await fetch(ruta, {
